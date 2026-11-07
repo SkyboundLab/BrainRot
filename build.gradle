@@ -1,0 +1,35 @@
+plugins {
+    id 'java'
+}
+
+group = 'dev.brainrot'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+    maven { url 'https://repo.papermc.io/repository/maven-public/' }
+    maven { url 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
+}
+
+dependencies {
+    // Paper 26.3 implements the Bukkit API; Spigot API 26.3 is the
+    // compile-time API. Works on Paper, Purpur and Spigot 26.3.
+    compileOnly 'org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.11.4'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.11.4'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
+
+jar {
+    // No dependencies to shade — plain Bukkit API only.
+    archiveFileName = 'BrainRot-1.0.0.jar'
+}

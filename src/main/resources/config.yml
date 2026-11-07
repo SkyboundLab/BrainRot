@@ -1,0 +1,97 @@
+# BrainRot — config. Everything here can be changed while the server is running:
+# either edit this file and run /brainrot reload, or use /brainrot in-game
+# (toggle / add / remove / mode / chance / duration) — in-game changes are
+# written back to this file automatically.
+
+# Master switch. /brainrot toggle flips this live, no restart.
+enabled: true
+
+# Punishment when a banned word is said in chat:
+#   kick   — always kick
+#   potion — always give a random debuff
+#   random — kick or debuff, decided by kick-chance below (default 50/50)
+punishment-mode: random
+
+# % chance of a kick (instead of a debuff) when punishment-mode is random.
+kick-chance: 50
+
+# How long the random debuff lasts, in seconds. Default 60 = one minute.
+potion-duration-seconds: 60
+
+# Debuff strength (0 = level I, 1 = level II, ...).
+potion-amplifier: 0
+
+# After being punished, a player can't be punished again for this long.
+# Stops one message spamming a kick/debuff loop. 0 = no cooldown.
+punish-cooldown-seconds: 5
+
+# If true, the brainrot message never reaches chat. If false, everyone sees it
+# and the sender is still punished.
+cancel-message: true
+
+# Messages. %word% = the word that was said, %effect% = debuff name,
+# %seconds% = debuff duration.
+kick-message: "§cBrainrot detected! You said \"%word%\" — take a break from the internet."
+potion-message: "§dBrainrot detected! You said \"%word%\" — enjoy %effect% for %seconds%s."
+warn-message: "§eThat word is banned here. Say it again and you'll get kicked or cursed."
+
+# Banned words / phrases. Matching is case-insensitive and word-boundary based:
+# "67" matches "67!" but not "670", "sigma" matches "sigma!" but not "sigmas".
+# Add every form you want ("goon" does NOT catch "gooning" — both are listed).
+# Edit live with /brainrot add <word> and /brainrot remove <word>.
+words:
+  - diddy
+  - 67
+  - 6-7
+  - sigma
+  - goon
+  - gooning
+  - gooner
+  - skibidi
+  - skibidi toilet
+  - ohio
+  - only in ohio
+  - ohio final boss
+  - rizz
+  - rizzler
+  - gyatt
+  - fanum
+  - fanum tax
+  - mewing
+  - mew
+  - grimace
+  - grimace shake
+  - baby gronk
+  - livvy dunne
+  - aura farming
+  - mogging
+  - chopped
+  - unc
+  - edging
+  - glazing
+  - yapping
+  - bussin
+  - npc
+  - brainrot
+  - brain rot
+  - tralalero tralala
+  - tung tung sahur
+  - bombardiro crocodilo
+  - chimpanzini bananini
+  - ballerina cappuccina
+  - kai cenat
+  - ishowspeed
+
+# Debuffs to pick randomly from. Names are Bukkit PotionEffectType names.
+# Deliberately no WITHER — it can kill. Add it here if you want it lethal.
+debuffs:
+  - BLINDNESS
+  - NAUSEA
+  - SLOWNESS
+  - WEAKNESS
+  - MINING_FATIGUE
+  - HUNGER
+  - DARKNESS
+  - LEVITATION
+  - POISON
+  - UNLUCK

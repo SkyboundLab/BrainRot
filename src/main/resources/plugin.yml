@@ -1,0 +1,22 @@
+name: BrainRot
+version: 1.0.0
+main: dev.brainrot.BrainRotPlugin
+api-version: 26.3
+description: Kicks you or curses you with a random debuff for a minute if you say Instagram brainrot in chat.
+author: BrainRot
+website: https://example.com/brainrot
+
+commands:
+  brainrot:
+    description: Configure BrainRot on the fly (toggle, reload, words, mode, chance, duration)
+    aliases: [br]
+    usage: /brainrot <toggle|on|off|reload|status|add|remove|list|mode|chance|duration>
+    permission: brainrot.admin
+
+permissions:
+  brainrot.admin:
+    description: Allows configuring BrainRot with /brainrot
+    default: op
+  brainrot.bypass:
+    description: Immune to BrainRot punishments (chat is still checked for everyone else)
+    default: false
