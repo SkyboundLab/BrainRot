@@ -1,15 +1,14 @@
-# BrainRot — config. Everything here can be changed while the server is running:
-# either edit this file and run /brainrot reload, or use /brainrot in-game
-# (toggle / add / remove / mode / chance / duration) — in-game changes are
-# written back to this file automatically.
+# BrainRot config. Change things live with /brainrot (toggle / add / remove /
+# mode / chance / duration), or edit this file and run /brainrot reload.
+# In-game changes are written back to this file automatically.
 
 # Master switch. /brainrot toggle flips this live, no restart.
 enabled: true
 
 # Punishment when a banned word is said in chat:
-#   kick   — always kick
-#   potion — always give a random debuff
-#   random — kick or debuff, decided by kick-chance below (default 50/50)
+#   kick   - always kick
+#   potion - always give a random debuff
+#   random - kick or debuff, decided by kick-chance below (default 50/50)
 punishment-mode: random
 
 # % chance of a kick (instead of a debuff) when punishment-mode is random.
@@ -31,13 +30,13 @@ cancel-message: true
 
 # Messages. %word% = the word that was said, %effect% = debuff name,
 # %seconds% = debuff duration.
-kick-message: "§cBrainrot detected! You said \"%word%\" — take a break from the internet."
-potion-message: "§dBrainrot detected! You said \"%word%\" — enjoy %effect% for %seconds%s."
+kick-message: "§cBrainrot detected! You said \"%word%\". Take a break from the internet."
+potion-message: "§dBrainrot detected! You said \"%word%\". Enjoy %effect% for %seconds%s."
 warn-message: "§eThat word is banned here. Say it again and you'll get kicked or cursed."
 
 # Banned words / phrases. Matching is case-insensitive and word-boundary based:
 # "67" matches "67!" but not "670", "sigma" matches "sigma!" but not "sigmas".
-# Add every form you want ("goon" does NOT catch "gooning" — both are listed).
+# Add every form you want ("goon" does NOT catch "gooning"; both are listed).
 # Edit live with /brainrot add <word> and /brainrot remove <word>.
 words:
   - diddy
@@ -83,7 +82,7 @@ words:
   - ishowspeed
 
 # Debuffs to pick randomly from. Names are Bukkit PotionEffectType names.
-# Deliberately no WITHER — it can kill. Add it here if you want it lethal.
+# Deliberately no WITHER: it can kill. Add it here if you want it lethal.
 debuffs:
   - BLINDNESS
   - NAUSEA

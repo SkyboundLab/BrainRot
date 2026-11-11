@@ -32,6 +32,6 @@ test {
 }
 
 jar {
-    // No dependencies to shade — plain Bukkit API only.
+    // No dependencies to shade. Plain Bukkit API only.
     archiveFileName = 'BrainRot-1.0.0.jar'
 }

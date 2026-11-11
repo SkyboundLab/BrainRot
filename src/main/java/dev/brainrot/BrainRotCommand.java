@@ -9,21 +9,8 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 
-/**
- * /brainrot — configure everything on the fly, no restart.
- *
- * <ul>
- *   <li>/brainrot toggle — turn the whole plugin on/off (saved to config.yml)</li>
- *   <li>/brainrot on | off</li>
- *   <li>/brainrot reload — re-read config.yml from disk</li>
- *   <li>/brainrot status — show enabled / mode / words / duration</li>
- *   <li>/brainrot add &lt;word&gt; / remove &lt;word&gt; / list — edit the word list live</li>
- *   <li>/brainrot mode &lt;kick|potion|random&gt; — punishment mode, live</li>
- *   <li>/brainrot chance &lt;0-100&gt; — kick % when mode is random, live</li>
- *   <li>/brainrot duration &lt;seconds&gt; — debuff length, live</li>
- * </ul>
- * Every live change is written back to config.yml, so it survives restarts.
- */
+// /brainrot: toggle / on / off / reload / status, add / remove / list words,
+// and mode / chance / duration. Live changes are saved back to config.yml.
 public final class BrainRotCommand implements CommandExecutor, TabCompleter {
 
     private final BrainRotPlugin plugin;
@@ -63,7 +50,7 @@ public final class BrainRotCommand implements CommandExecutor, TabCompleter {
                         + ", mode: " + plugin.mode() + ", words: " + plugin.words().size());
             }
             case "status" -> {
-                sender.sendMessage("§d— BrainRot status —");
+                sender.sendMessage("§dBrainRot status:");
                 sender.sendMessage("§7Enabled: " + (plugin.isEnabledNow() ? "§aON" : "§cOFF"));
                 sender.sendMessage("§7Mode: §f" + plugin.mode()
                         + (plugin.mode().equals("random") ? " (kick chance " + plugin.kickChance() + "%)" : ""));
@@ -151,17 +138,17 @@ public final class BrainRotCommand implements CommandExecutor, TabCompleter {
     }
 
     private boolean usage(CommandSender sender, String label) {
-        sender.sendMessage("§d— BrainRot —");
-        sender.sendMessage("§7/" + label + " toggle §8— turn on/off, saved");
+        sender.sendMessage("§dBrainRot commands:");
+        sender.sendMessage("§7/" + label + " toggle §8- turn on/off, saved");
         sender.sendMessage("§7/" + label + " on | off");
-        sender.sendMessage("§7/" + label + " reload §8— re-read config.yml");
+        sender.sendMessage("§7/" + label + " reload §8- re-read config.yml");
         sender.sendMessage("§7/" + label + " status");
-        sender.sendMessage("§7/" + label + " add <word> §8— ban a word live");
+        sender.sendMessage("§7/" + label + " add <word> §8- ban a word live");
         sender.sendMessage("§7/" + label + " remove <word>");
         sender.sendMessage("§7/" + label + " list");
         sender.sendMessage("§7/" + label + " mode <kick|potion|random>");
-        sender.sendMessage("§7/" + label + " chance <0-100> §8— kick % in random mode");
-        sender.sendMessage("§7/" + label + " duration <seconds> §8— debuff length");
+        sender.sendMessage("§7/" + label + " chance <0-100> §8- kick % in random mode");
+        sender.sendMessage("§7/" + label + " duration <seconds> §8- debuff length");
         return true;
     }
 

@@ -46,7 +46,7 @@ class WordMatcherTest {
 
     @Test
     void goonDoesNotCatchGooning() {
-        // "goon" alone must not fire on "gooning" — that form is its own entry.
+        // "goon" alone must not fire on "gooning"; that form is its own entry.
         WordMatcher goonOnly = new WordMatcher(List.of("goon"));
         assertFalse(goonOnly.contains("stop gooning"));
         assertTrue(goonOnly.contains("stop goon"));
@@ -69,9 +69,8 @@ class WordMatcherTest {
     @Test
     void normalChatIsClean() {
         assertFalse(MATCHER.contains("hey, want to go mining?"));
-        // "67 diamonds" DOES contain 67 as a standalone number — that is
-        // the documented trade-off of banning a number. Keep it as a test
-        // so the behaviour is explicit, not accidental.
+        // Banning a number means "67 diamonds" matches too. Kept as a test
+        // so this stays explicit.
         assertTrue(MATCHER.contains("I need 67 diamonds"));
         assertTrue(MATCHER.contains("sigmas are cool")); // plural still matches
     }

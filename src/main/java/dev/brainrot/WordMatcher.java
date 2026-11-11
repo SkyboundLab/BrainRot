@@ -7,21 +7,10 @@ import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Pure word matching, no Bukkit dependency so it can be unit tested.
- *
- * <p>Rules:
- * <ul>
- *   <li>Case-insensitive: "SIGMA", "Sigma" and "sigma" all match.</li>
- *   <li>Word boundaries: "67" matches "67!" and "67 lol" but NOT "670" or "167".
- *       "sigma" matches "sigma!", "sigmas" and "sigma's" (a trailing 's / 's
- *       is allowed, so "diddy's" still matches "diddy").</li>
- *   <li>Multi-word phrases: "fanum tax" matches with any whitespace between
- *       the words.</li>
- *   <li>"goon" does NOT match "gooning" — that is a separate word in the list,
- *       so add every form you want to catch.</li>
- * </ul>
- */
+// Word matching with no Bukkit dependency, so it can be unit tested.
+// Case-insensitive with word boundaries: "67" matches "67!" but not "670".
+// A trailing s or 's also matches ("sigmas", "diddy's"). Phrases like
+// "fanum tax" match with any whitespace between the words.
 public final class WordMatcher {
 
     private final List<String> words;

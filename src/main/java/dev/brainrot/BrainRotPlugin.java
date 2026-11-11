@@ -15,15 +15,9 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
-/**
- * BrainRot — kick or debuff players who say Instagram brainrot in chat.
- *
- * <p>Everything is configurable on the fly while the server is running:
- * edit {@code config.yml} and run {@code /brainrot reload}, or use the
- * in-game commands ({@code /brainrot toggle}, {@code add}, {@code remove},
- * {@code mode}, {@code chance}, {@code duration}) — no restart needed.
- * Changes made in-game are written back to {@code config.yml}.
- */
+// Kicks or debuffs players who say brainrot words in chat. Everything can be
+// changed live with /brainrot, or by editing config.yml and running
+// /brainrot reload. In-game changes are saved back to config.yml.
 public final class BrainRotPlugin extends JavaPlugin {
 
     /** Debuffs that can never kill a player outright (poison stops at 1/2 heart). */
@@ -46,8 +40,8 @@ public final class BrainRotPlugin extends JavaPlugin {
     private volatile List<String> words = List.of();
     private volatile List<String> debuffs = DEFAULT_DEBUFFS;
     private volatile WordMatcher matcher = new WordMatcher(List.of());
-    private volatile String kickMessage = "§cBrainrot detected! You said \"%word%\" — take a break from the internet.";
-    private volatile String potionMessage = "§dBrainrot detected! You said \"%word%\" — enjoy %effect% for %seconds%s.";
+    private volatile String kickMessage = "§cBrainrot detected! You said \"%word%\" . Take a break from the internet.";
+    private volatile String potionMessage = "§dBrainrot detected! You said \"%word%\" . Enjoy %effect% for %seconds%s.";
     private volatile String warnMessage = "§eThat word is banned here. Say it again and you'll get kicked or cursed.";
 
     @Override
@@ -70,7 +64,7 @@ public final class BrainRotPlugin extends JavaPlugin {
     }
 
     // ------------------------------------------------------------------
-    // Config — load / reload / live edits
+    // Config: load / reload / live edits
     // ------------------------------------------------------------------
 
     /** (Re)read config.yml into the volatile snapshot. Call after reloadConfig(). */
@@ -87,9 +81,9 @@ public final class BrainRotPlugin extends JavaPlugin {
         punishCooldownSeconds = Math.max(0, getConfig().getInt("punish-cooldown-seconds", 5));
         cancelMessage = getConfig().getBoolean("cancel-message", true);
         kickMessage = getConfig().getString("kick-message",
-                "Brainrot detected! You said \"%word%\" — take a break from the internet.");
+                "Brainrot detected! You said \"%word%\" . Take a break from the internet.");
         potionMessage = getConfig().getString("potion-message",
-                "Brainrot detected! You said \"%word%\" — enjoy %effect% for %seconds%s.");
+                "Brainrot detected! You said \"%word%\" . Enjoy %effect% for %seconds%s.");
         warnMessage = getConfig().getString("warn-message",
                 "That word is banned here. Say it again and you'll get kicked or cursed.");
         words = List.copyOf(getConfig().getStringList("words"));
@@ -190,14 +184,11 @@ public final class BrainRotPlugin extends JavaPlugin {
     }
 
     // ------------------------------------------------------------------
-    // Punishment — must be called on the main thread
+    // Punishment. Must be called on the main thread
     // ------------------------------------------------------------------
 
-    /**
-     * Punish a player for the matched word. Kicks or applies a random debuff
-     * for {@link #potionDurationSeconds()} seconds, depending on the mode.
-     * Returns a short description of what happened, for logging.
-     */
+    // Kicks or applies a random debuff depending on the mode.
+    // Returns a short description of what happened, for logging.
     public String punish(Player player, String word) {
         long now = System.currentTimeMillis();
         Long last = lastPunish.get(player.getUniqueId());

@@ -8,10 +8,8 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 
-/**
- * Listens for chat. Runs async, so it only detects the word and cancels the
- * message — the actual kick / potion is scheduled on the main thread.
- */
+// Chat events run async, so this only detects the word and cancels the
+// message. The kick / potion is scheduled on the main thread.
 public final class ChatListener implements Listener {
 
     private final BrainRotPlugin plugin;
