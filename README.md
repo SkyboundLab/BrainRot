@@ -1,40 +1,43 @@
 # BrainRot
 
-Say a banned brainrot word in chat and the message never reaches chat. The player gets kicked or hit with a random debuff.
+Say a banned brainrot word and the message never reaches chat. The player gets kicked or hit with a random debuff. Works on Paper, Purpur and Spigot 26.3 with Java 21 or newer.
 
 ## Install
 
-Drop `BrainRot-1.0.0.jar` into `plugins/` and restart. Works on Paper / Purpur / Spigot 26.3 (Java 21+).
+Put `BrainRot-1.0.0.jar` in `plugins/` and restart the server.
 
 ## Commands
 
-Alias `/br`. All need `brainrot.admin` (ops by default). Changes apply live and are saved to `config.yml`.
+Alias `/br`. All commands need `brainrot.admin`, which ops have by default. Changes apply live and are saved to `config.yml`.
 
 | Command | What it does |
 |---|---|
-| `/brainrot toggle` | Plugin on/off (saved) |
-| `/brainrot on` / `off` | Same, explicit |
-| `/brainrot reload` | Re-read config.yml |
-| `/brainrot status` | Enabled, mode, words, duration |
-| `/brainrot add <word>` | Ban a word live |
-| `/brainrot remove <word>` | Unban a word live |
-| `/brainrot list` | List banned words |
-| `/brainrot mode <kick|potion|random>` | Punishment mode |
-| `/brainrot chance <0-100>` | Kick % in random mode (default 50) |
-| `/brainrot duration <seconds>` | Debuff length (default 60) |
+| `/brainrot toggle` | Turn the plugin on or off and save the choice |
+| `/brainrot on` | Turn it on |
+| `/brainrot off` | Turn it off |
+| `/brainrot reload` | Re-read `config.yml` |
+| `/brainrot status` | Show whether it is on, the mode, the words and the duration |
+| `/brainrot add <word>` | Ban a word |
+| `/brainrot remove <word>` | Unban a word |
+| `/brainrot list` | List the banned words |
+| `/brainrot mode <kick\|potion\|random>` | Pick the punishment |
+| `/brainrot chance <0-100>` | Set the kick chance in random mode (50 by default) |
+| `/brainrot duration <seconds>` | Set the debuff length (60 by default) |
 
 ## Permissions
 
-- `brainrot.admin` (default: op): use `/brainrot`
-- `brainrot.bypass` (default: nobody): immune to punishment
+- `brainrot.admin` (op by default): use `/brainrot`.
+- `brainrot.bypass` (nobody by default): immune to the punishment.
 
 ## Config
 
-`plugins/BrainRot/config.yml`: `enabled`, `punishment-mode`, `kick-chance`, `potion-duration-seconds`, `potion-amplifier`, `punish-cooldown-seconds`, `cancel-message`, the `kick-message` / `potion-message` / `warn-message` templates (`%word%`, `%effect%`, `%seconds%`), plus the `words` and `debuffs` lists.
+`plugins/BrainRot/config.yml` holds `enabled`, `punishment-mode`, `kick-chance`, `potion-duration-seconds`, `potion-amplifier`, `punish-cooldown-seconds` and `cancel-message`. It also holds the `kick-message`, `potion-message` and `warn-message` templates, which take `%word%`, `%effect%` and `%seconds%`, plus the `words` and `debuffs` lists.
 
-Defaults: 50/50 kick or a random debuff for 60 seconds (Blindness, Nausea, Slowness, Weakness, Mining Fatigue, Hunger, Darkness, Levitation, Poison, Unluck; no Wither since it can kill). 41 words are banned by default, see `config.yml`. Matching is case-insensitive with word boundaries, so `67` fires on "67!" but not "670", and plurals/possessives count ("sigmas", "diddy's"). "goon" does not catch "gooning"; add each form you want.
+The defaults kick half the time and give a random debuff for 60 seconds the other half. The debuffs are Blindness, Nausea, Slowness, Weakness, Mining Fatigue, Hunger, Darkness, Levitation, Poison and Unluck. Wither is left out because it can kill.
 
-One catch: banning the number 67 means any standalone "67" in chat triggers it, "I need 67 diamonds" included. Run `/brainrot remove 67` if that is too aggressive.
+The config bans 41 words. Matching ignores case and respects word boundaries, so `67` fires on "67!" but not on "670". Plurals and possessives count, so "sigmas" and "diddy's" match. "goon" does not catch "gooning", so add every form you want.
+
+Banning the number 67 means any standalone "67" triggers it, "I need 67 diamonds" included. Run `/brainrot remove 67` if that is too aggressive.
 
 ## Build
 
