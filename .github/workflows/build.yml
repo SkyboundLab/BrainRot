@@ -33,11 +33,11 @@ jobs:
         run: echo "NAME=$(basename ${{ github.repository }})" >> $GITHUB_ENV
 
       - name: Upload Build
-        uses: softprops/action-gh-release@v2
+        uses: Twint-Studio/automatic-release@main
         with:
-          name: "${{ env.NAME }}"
-          tag_name: "latest"
-          token: "${{ secrets.GITHUB_TOKEN }}"
+          title: "${{ env.NAME }}"
+          tag: "latest"
+          repo_token: "${{ secrets.GITHUB_TOKEN }}"
           files: "build/libs/*.jar"
           prerelease: false
-          make_latest: true
+          generate_release_notes: false
