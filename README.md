@@ -1,29 +1,40 @@
 # BrainRot
 
-Bans brainrot words in chat. A banned word never gets through, and the player gets kicked or hit with a random debuff. Paper, Purpur and Spigot 26.3.
+Blocks banned brainrot words in chat. Players who use them get kicked or receive a random debuff. Supports Paper, Purpur and Spigot 26.3.
 
 ## Commands
 
-`/br`, admin only. Changes apply live and save to `config.yml`.
+Use `/br`. Admin only. Changes save automatically and apply immediately.
 
-| Command | What it does |
+| Command | Description |
 |---|---|
-| `toggle`, `on`, `off` | Turn the plugin on or off |
-| `reload` | Re-read `config.yml` |
-| `status` | Show the current settings |
-| `add <word>` | Ban a word |
-| `remove <word>` | Unban a word |
-| `list` | List the banned words |
-| `mode <kick\|potion\|random>` | Pick the punishment |
-| `chance <0-100>` | Set the kick chance in random mode, 50 by default |
-| `duration <seconds>` | Set the debuff length, 60 by default |
+| `toggle`, `on`, `off` | Enable or disable the plugin. |
+| `reload` | Reload the config. |
+| `status` | Show current settings. |
+| `add <word>` | Ban a word. |
+| `remove <word>` | Unban a word. |
+| `list` | List banned words. |
+| `mode <kick\|potion\|random>` | Set the punishment. |
+| `chance <0-100>` | Set kick chance in random mode (default: 50). |
+| `duration <seconds>` | Set debuff duration (default: 60). |
 
-## Config
+## Configuration
 
-`plugins/BrainRot/config.yml` holds the mode, the messages, the banned `words` and the `debuffs`.
+Settings are stored in `plugins/BrainRot/config.yml`, including banned words, punishments and messages.
 
-It bans 41 words by default. Matching ignores case and respects word boundaries, so `67` catches "67!" but not "670". Plurals and possessives match on their own, so "sigmas" and "diddy's" work. "goon" does not catch "gooning", so list every form you want. Banning 67 also catches "I need 67 diamonds"; run `/brainrot remove 67` to drop it.
+- Starts with 41 banned words.
+- Matching ignores case and respects word boundaries.
+- Plurals and possessives match automatically.
+- Other variations, such as `gooning`, must be added separately.
+- Banning `67` also blocks phrases like "I need 67 diamonds".
 
-The default punishment is a 50/50 kick or a random debuff for 60 seconds: Blindness, Nausea, Slowness, Weakness, Mining Fatigue, Hunger, Darkness, Levitation, Poison or Unluck. Wither is left out because it can kill.
+The default punishment is a 50/50 chance of being kicked or receiving a random 60-second debuff:
 
-`brainrot.admin` covers the commands, and ops have it by default. `brainrot.bypass` skips the punishment, and no one has it by default.
+Blindness, Nausea, Slowness, Weakness, Mining Fatigue, Hunger, Darkness, Levitation, Poison or Unluck.
+
+Wither is excluded to prevent accidental deaths.
+
+## Permissions
+
+- `brainrot.admin` – Access to all commands. Ops have this by default.
+- `brainrot.bypass` – Bypass punishments. Nobody has this by default.
